@@ -1,593 +1,107 @@
+<!DOCTYPE html>
 <html lang="es">
-  <head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cálculo de Créditos</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
-    <script>
-      var FRANCES = false;
-      var ALEMAN = false;
-      var TIN = 0;
-      var TA = 0;
-      var TAN = 0;
-      var AA = 0;
-      var CUOTA = '';
-      var I = 0;
-      var AN = 0;
-      var IN = 0;
-      var A1 = 0;
-      var CP2 = 0;
-      var POT = 0;
-      var CP1 = 0;
-
-      window.onload = function () {
-        var NOW = new Date(); //Fecha actual
-        var MM = NOW.getMonth() + 1; //Obteniendo mes
-        var DS = NOW.getDate(); //Obtendiendo dia
-        var YY = NOW.getFullYear(); //Obteniendo ano
-
-        if (DS < 10) DS = '0' + DS; //Agrega cero al dia
-
-        if (MM < 10) MM = '0' + MM; //Agrega cero al mes
-
-        document.getElementById('fechaActual').value = YY + '-' + MM + '-' + DS;
-      };
-
-      function calcula(form) {
-        // DATOS DEL FORMULARIO
-        var FRANCES = false;
-        var ALEMAN = false;
-        var TIN = 0;
-        var TA = 0;
-        var TAN = 0;
-        var AA = 0;
-        var CUOTA = '';
-        var I = 0;
-        var AN = 0;
-        var IN = 0;
-        var A1 = 0;
-        var CP2 = 0;
-        var POT = 0;
-        var CP1 = 0;
-        var NOW = new Date();
-        var MM = NOW.getMonth() + 1;
-        var DS = NOW.getDate();
-        var YY = NOW.getFullYear();
-        if (DS < 10) {
-          DS = '0' + DS;
-        }
-        if (MM < 10) {
-          MM = '0' + MM;
-        }
-        var DT = (document.getElementById('fechaActual').value =
-          DS + '/' + MM + '/' + YY);
-        var C = document.form1.CAPITAL.value;
-        var J = document.form1.TAE.value / 100;
-        var N = document.form1.PERIODO.value;
-        var D = document.form1.DIFERIDO.value;
-        var Q = document.form1.RAZON.value / 100;
-        N = Math.round(N);
-        var M =
-          document.form1.CUOTA.options[document.form1.CUOTA.selectedIndex]
-            .value;
-        var DETALLE = document.form1.VISTA[0].checked;
-        var FRANCES = document.form1.METODO[0].checked;
-        var ALEMAN = document.form1.METODO[1].checked;
-        var INCARENCIA = document.form1.INCARENCIA.checked;
-        var DD =
-          document.form1.DECIMAL.options[document.form1.DECIMAL.selectedIndex]
-            .value;
-
-        if (M == 1) {
-          CUOTA = 'Anual';
-        }
-        if (M == 2) {
-          CUOTA = 'Semestral';
-        }
-        if (M == 4) {
-          CUOTA = 'Trimestral';
-        }
-        if (M == 12) {
-          CUOTA = 'Mensual';
-        }
-
-        if (FRANCES) {
-          I = Math.pow(1 + J, 1 / M) - 1;
-          AN = 0;
-          IN = 0;
-          A1 = 0;
-          CP2 = C;
-          POT = parseInt(D) - N;
-          TIN = 0;
-          TA = 0;
-          TAN = 0;
-          document.write('<br>');
-          document.write(
-            '<div align="center"><h1>Tabla de Amortización</h1><p>Sistema de Amortización <b>Francés</b><br>Duración del préstamo <b>' +
-              Math.round((N * 10) / M) / 10 +
-              ' años</b></p></div>'
-          );
-          document.write(
-            '<div align="center"><table><tr><td><b>Fecha:</b></td><td style="text-align: right;">' +
-              DT +
-              '</td></tr><tr><td><b>Monto Solicitado:</b></td><td style="text-align: right;">' +
-              C +
-              '</td></tr><tr><td><b>Tasa de Interés:</b></td><td style="text-align: right;">' +
-              J * 100 +
-              '%</td></tr><tr><td><b>Frecuencia:</b></td><td style="text-align: right;">' +
-              CUOTA +
-              '</td></tr><tr><td><b>Plazo:</b></td><td style="text-align: right;">' +
-              N +
-              '</td></tr><tr><td><b>Periodo de Gracia:</b></td><td style="text-align: right;">' +
-              D +
-              '</td></tr></table></div>'
-          );
-          document.write('<p>');
-
-          //Vista
-          if (DETALLE) {
-            document.write(
-              '<div align="center"><table style="border: 1px solid #000000;"><tr><th style="padding: 10px; border: 1px solid #000000">Pagos</th><th style="padding: 10px; border: 1px solid #000000">Fecha de pago</th><th style="padding: 10px; border: 1px solid #000000">Interés</th><th style="padding: 10px; border: 1px solid #000000">Capital</th><th style="padding: 10px; border: 1px solid #000000">Cuota</th><th style="padding: 20px; border: 1px solid #000000">Saldo</th></tr>'
-            );
-          }
-
-          for (var K = 0; K <= N; K++) {
-            TIN = TIN + IN;
-            TA = TA + A1;
-            TAN = TAN + AN;
-            DT = DS + '/' + MM++ + '/' + YY;
-            if (MM > 12) {
-              MM = 0 + 1;
-              YY++;
-            }
-
-            if (DETALLE) {
-              document.write(
-                '<tr><td style="text-align: center; border: 1px solid #000000">' +
-                  K +
-                  '</td><td style="text-align: center; border: 1px solid #000000">' +
-                  DT +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(IN, DD) +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(A1, DD) +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(AN, DD) +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(CP2, DD) +
-                  '</td></tr>'
-              );
-            }
-
-            if (K < D) {
-              if (INCARENCIA) {
-                AN = C * I;
-                IN = C * I;
-                A1 = 0;
-                CP2 = C;
-              }
-
-              if (!INCARENCIA) {
-                AN = 0;
-                IN = 0;
-                CP2 = C * Math.pow(1 + I, K);
-              }
-            }
-
-            if (K == D) {
-              if (INCARENCIA) {
-                AN = (C * I) / (1 - Math.pow(1 + I, POT));
-                IN = C * I;
-                A1 = AN - IN;
-                CP2 = C - A1;
-                CP1 = CP2;
-              }
-
-              if (!INCARENCIA) {
-                CP1 = C * Math.pow(1 + I, D);
-                AN = (CP1 * I) / (1 - Math.pow(1 + I, POT));
-                IN = CP1 * I;
-                A1 = AN - IN;
-                CP2 = CP1 - A1;
-              }
-            }
-
-            if (K > D) {
-              IN = CP1 * I;
-              A1 = AN - IN;
-              CP2 = CP1 - A1;
-              CP1 = CP2;
-            }
-          }
-
-          if (DETALLE) {
-            document.write(
-              '<tr><td><b>Totales:</b></td><td></td><td style="text-align: right; border: 1px solid #000000"><b>' +
-                deci(TIN, DD) +
-                '</b></td><td style="text-align: right; border: 1px solid #000000"><b>' +
-                deci(TA, DD) +
-                '</b></td><td style="text-align: right; border: 1px solid #000000"></td><td style="text-align: right; border: 1px solid #000000"><b>' +
-                deci(TAN, DD) +
-                '</b></td></tr>'
-            );
-            document.write('</table></div>');
-            document.write('<br>');
-            document.write(
-              '<div align="center"><table><tr><td><a href="javascript:history.go(-1)" style="padding: 10px; text-align: center;">Volver</a></td><td><a href="javascript:close()" style="padding: 10px; text-align: center">Cerrar Ventana</a></td></tr></table></div>'
-            );
-          }
-
-          if (!DETALLE) {
-            document.write(
-              '<div align="center"><table style="border: 1px solid #000000;"><tr><th style="padding: 10px; border: 1px solid #000000">Total Cuota</th><th style="padding: 10px; border: 1px solid #000000">Interés</th><th style="padding: 10px; border: 1px solid #000000">Capital</th></tr>'
-            );
-            document.write(
-              '<tr><td style="text-align: center; border: 1px solid #000000"><b>' +
-                deci(TAN, DD) +
-                '</td><td style="text-align: center; border: 1px solid #000000"><b>' +
-                deci(TIN, DD) +
-                '</td><td style="text-align: center; border: 1px solid #000000"><b>' +
-                deci(TA, DD) +
-                '</td></tr>'
-            );
-            document.write('</table></div>');
-            document.write('<p>');
-            document.write(
-              '<div align="center"><table><tr><td><a href="javascript:history.go(-1)" style="padding: 10px; text-align: center;">Volver</a></td><td><a href="javascript:close()" style="padding: 10px; text-align: center">Cerrar Ventana</a></td></tr></table></div>'
-            );
-          }
-        }
-
-        if (ALEMAN) {
-          I = Math.pow(1 + J, 1 / M) - 1;
-          TIN = 0;
-          TA = 0;
-          TAN = 0;
-          AN = 0;
-
-          document.write('<br>');
-          document.write(
-            '<div align="center"><h1>Tabla de Amortización</h1><p>Sistema de Amortización <b>Alemán</b><br>Duración del préstamo <b>' +
-              Math.round((N * 10) / M) / 10 +
-              ' años</b></p></div>'
-          );
-          document.write(
-            '<div align="center"><table><tr><td><b>Fecha:</b></td><td style="text-align: right;">' +
-              DT +
-              '</td></tr><tr><td><b>Monto Solicitado:</b></td><td style="text-align: right;">' +
-              C +
-              '</td></tr><tr><td><b>Tasa de Interés:</b></td><td style="text-align: right;">' +
-              J * 100 +
-              '%</td></tr><tr><td><b>Frecuencia:</b></td><td style="text-align: right;">' +
-              CUOTA +
-              '</td></tr><tr><td><b>Plazo:</b></td><td style="text-align: right;">' +
-              N +
-              '</td></tr><tr><td><b>Razón Geométrica:</b></td><td style="text-align: right;">' +
-              Q * 100 +
-              '%</td></tr></table></div>'
-          );
-          document.write('<p>');
-
-          //Vista
-          if (DETALLE) {
-            document.write(
-              '<div align="center"><table style="border: 1px solid #000000;"><tr><th style="padding: 10px; border: 1px solid #000000">Pagos</th><th style="padding: 10px; border: 1px solid #000000">Fecha de Pago</th><th style="padding: 10px; border: 1px solid #000000">Interés</th><th style="padding: 10px; border: 1px solid #000000">Capital</th><th style="padding: 10px; border: 1px solid #000000">Cuota</th><th style="padding: 20px; border: 1px solid #000000">Saldo</th></tr>'
-            );
-          }
-
-          for (var K = 0; K <= N; K++) {
-            if (K == 0) {
-              AN = 0;
-              IN = 0;
-              A1 = 0;
-              CP2 = C;
-            }
-
-            if (K == 1) {
-              A1 = C / N;
-              CP2 = CP2 - A1;
-              IN = CP2 * I;
-              AN = IN + A1;
-            }
-
-            if (K > 1) {
-              A1 = C / N;
-              CP2 = CP2 - A1;
-              IN = CP2 * I;
-              AN = IN + A1;
-              K1 = K - 2;
-            }
-
-            //A1=((A1*(1+I))-(AA*(1-Q)*Math.pow(Q,K1)));
-            TIN = TIN + IN;
-            TA = TA + A1;
-            TAN = TAN + AN;
-            DT = DS + '/' + MM++ + '/' + YY;
-            if (MM > 12) {
-              MM = 0 + 1;
-              YY++;
-            }
-
-            if (DETALLE) {
-              document.write(
-                '<tr><td style="text-align: center; border: 1px solid #000000">' +
-                  K +
-                  '</td><td style="text-align: center; border: 1px solid #000000">' +
-                  DT +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(IN, DD) +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(A1, DD) +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(AN, DD) +
-                  '</td><td style="text-align: right; border: 1px solid #000000">' +
-                  deci(CP2, DD) +
-                  '</td></tr>'
-              );
-            }
-          }
-
-          if (DETALLE) {
-            document.write(
-              '<tr><td><b>Totales:</b></td><td></td><td style="text-align: right; border: 1px solid #000000"><b>' +
-                deci(TIN, DD) +
-                '</b></td><td style="text-align: right; border: 1px solid #000000"><b>' +
-                deci(TA, DD) +
-                '</b></td><td style="text-align: right; border: 1px solid #000000"></td><td style="text-align: right; border: 1px solid #000000"><b>' +
-                deci(TAN, DD) +
-                '</b></td></tr>'
-            );
-            document.write('</table></div>');
-            document.write('<br>');
-            document.write(
-              '<div align="center"><table><tr><td><a href="javascript:history.go(-1)" style="padding: 10px; text-align: center;">Volver</a></td><td><a href="javascript:close()" style="padding: 10px; text-align: center">Cerrar Ventana</a></td></tr></table></div>'
-            );
-          }
-
-          if (!DETALLE) {
-            document.write(
-              '<div align="center"><table style="border: 1px solid #000000;"><tr><th style="padding: 10px; border: 1px solid #000000">Total Cuota</th><th style="padding: 10px; border: 1px solid #000000">Interés</th><th style="padding: 10px; border: 1px solid #000000">Capital</th></tr>'
-            );
-            document.write(
-              '<tr><td style="text-align: center; border: 1px solid #000000"><b>' +
-                deci(TAN, DD) +
-                '</td><td style="text-align: center; border: 1px solid #000000"><b>' +
-                deci(TIN, DD) +
-                '</td><td style="text-align: center; border: 1px solid #000000"><b>' +
-                deci(TA, DD) +
-                '</td></tr>'
-            );
-            document.write('</table></div>');
-            document.write('<p>');
-            document.write(
-              '<div align="center"><table><tr><td><a href="javascript:history.go(-1)" style="padding: 10px; text-align: center;">Volver</a></td><td><a href="javascript:close()" style="padding: 10px; text-align: center">Cerrar Ventana</a></td></tr></table></div>'
-            );
-          }
-        }
-
-        function deci(GG, KK) {
-          return (Math.round(GG * Math.pow(10, KK)) / Math.pow(10, KK)).toFixed(
-            2
-          );
-        }
-      }
-
-      //-->
-    </script>
-
-    <meta content="MSHTML 6.00.2900.2912" name="GENERATOR" />
-  </head>
-  <body data-rsssl="1" data-rsssl="1">
-    <div>
-      <div
-        style="
-          text-align: center;
-          color: #ffffff;
-          padding-top: 15px;
-          padding-bottom: 15px;
-          background-color: #832346;
-        "
-      >
-        <p><b>SIMULADOR DE CRÉDITO COOPCENTRO</b></p>
-      </div>
-      <form name="form1">
-        <div>
-          <section>
-            <div>
-              <div style="padding-top: 15px"><b>Fecha de solicitud</b></div>
-              <div>
-                <input
-                  type="date"
-                  id="fechaActual"
-                  value=""
-                  style="
-                    text-align: left;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                />
-              </div>
-            </div>
-            <div>
-              <div style="padding-top: 15px"><b>Monto a solicitar:</b></div>
-              <div>
-                <input
-                  type=""
-                  value=""
-                  name="CAPITAL"
-                  style="
-                    text-align: left;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                />
-              </div>
-            </div>
-            <div style="display: none">
-              <div style="padding-top: 15px"><b>Decimales</b></div>
-              <div>
-                <select
-                  name="DECIMAL"
-                  style="
-                    text-align: right;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                >
-                  <option value="0">0</option>
-                  <option value="2" selected>2</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <div style="padding-top: 15px"><b>Línea de crédito</b></div>
-              <div>
-                <select
-                  name="TAE"
-                  id=""
-                  style="
-                    text-align: left;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                >
-                  <option value="28.51">Consumo Prioritario</option>
-                  <option value="15.12">Consumo Prioritario Especial</option>
-                  <option value="16.13">Microcrédito Refinanciado</option>
-                  <option value="20.50">Micorcrédito Restructurado</option>
-                  <option value="11.35">Mi Centro Empresa Incial</option>
-                  <option value="24.25">Mi Centro Empresa Funcional</option>
-                  <option value="21.12">Mi Centro Empresa Desarrollada</option>
-                  <option value="36.5">Credicentro</option>
-                  <option value="14.21">Centro Auto</option>
-                  <option value="25.40">Microcrédito VIP</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <div style="padding-top: 15px"><b>Número de cuotas:</b></div>
-              <div>
-                <input
-                  value=""
-                  name="PERIODO"
-                  style="
-                    text-align: left;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                />
-              </div>
-            </div>
-            <div>
-              <div style="padding-top: 15px"><b>Frecuencia de pago</b></div>
-              <div>
-                <select
-                  name="CUOTA"
-                  style="
-                    text-align: right;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                >
-                  <option value="1">Anuales</option>
-                  <option value="2">Semestrales</option>
-                  <option value="4">Trimestrales</option>
-                  <option value="12" selected>Mensuales</option>
-                </select>
-              </div>
-            </div>
-            <div style="display: none">
-              <div style="padding-top: 15px"><b>Razón Financiera</b></div>
-              <div>
-                <input
-                  type=""
-                  value="100.00"
-                  name="RAZON"
-                  style="
-                    text-align: right;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                />
-              </div>
-            </div>
-            <div style="display: none">
-              <div style="padding-top: 15px"><b>Periodos de gracia</b></div>
-              <div>
-                <input
-                  type=""
-                  value="0"
-                  name="DIFERIDO"
-                  style="
-                    text-align: right;
-                    padding: 5px;
-                    border: 1px solid #d5d5d5;
-                    border-radius: 3px;
-                    width: 100%;
-                  "
-                />
-              </div>
-            </div>
-            <div style="display: none">
-              <div style="padding-top: 15px"><b>Pago Interés</b></div>
-              <div>
-                <input type="checkbox" checked value="ON" name="INCARENCIA" />
-              </div>
-            </div>
-            <div>
-              <div>
-                <div style="padding-top: 15px">
-                  <b>Sistema de amortización</b>
-                </div>
-                <div>
-                  <input
-                    type="radio"
-                    checked
-                    value="FRANCES"
-                    name="METODO"
-                  />Método Francés
-                </div>
-                <div>
-                  <input type="radio" value="ALEMAN" name="METODO" />Método
-                  Alemán
-                </div>
-              </div>
-              <div style="display: none">
-                <div style="padding-top: 15px"><b>Opciones de vista</b></div>
-                <div>
-                  <input type="radio" checked value="V1" name="VISTA" />Detalle
-                </div>
-                <div><input type="radio" value="V2" name="VISTA" />Resumen</div>
-              </div>
-              <div style="padding-top: 15px">
-                <div style="float: left">
-                  <input
-                    onclick="calcula(form)"
-                    type="button"
-                    value="CALCULAR"
-                    name="B1"
-                  />
-                </div>
-                <div style="float: left">
-                  <input type="reset" value="ANULAR" name="B2" />
-                </div>
-              </div>
-            </div>
-          </section>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <p><b>SIMULADOR DE CRÉDITO COOPCENTRO</b></p>
         </div>
-      </form>
+
+        <form name="form1">
+            <div id="creditFormContent" class="form-content">
+
+                <div class="form-group">
+                    <label for="fechaActual">Fecha de solicitud</label>
+                    <input type="date" id="fechaActual" value="" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Monto a solicitar:</label>
+                    <input type="number" value="" name="CAPITAL" required>
+                </div>
+
+                <div style="display: none;">
+                    <label>Decimales</label>
+                    <select name="DECIMAL">
+                        <option value="0">0</option>
+                        <option value="2" selected>2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Línea de crédito</label>
+                    <select name="TAE" id="">
+                        <option value="28.51">Consumo Prioritario</option>
+                        <option value="15.12">Consumo Prioritario Especial</option>
+                        <option value="16.13">Microcrédito Refinanciado</option>
+                        <option value="20.50">Microcrédito Restructurado</option>
+                        <option value="11.35">Mi Centro Empresa Incial</option>
+                        <option value="24.25">Mi Centro Empresa Funcional</option>
+                        <option value="21.12">Mi Centro Empresa Desarrollada</option>
+                        <option value="36.5">Credicentro</option>
+                        <option value="14.21">Centro Auto</option>
+                        <option value="25.40">Microcrédito VIP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Frecuencia de Pago</label>
+                    <select name="CUOTA">
+                        <option value="1">Anuales</option>
+                        <option value="2">Semestrales</option>
+                        <option value="4">Trimestrales</option>
+                        <option value="12" selected>Mensuales</option>
+                    </select>
+                </div>
+
+                <div style="display: none;">
+                    <label>Razón Financiera</label>
+                    <input type="text" value="100.00" name="RAZON">
+                </div>
+
+                <div style="display: none;">
+                    <label>Períodos de Gracia</label>
+                    <input type="number" value="0" name="DIFERIDO">
+                </div>
+
+                <div style="display: none;">
+                    <label>Pago Interés</label>
+                    <input type="checkbox" checked value="ON" name="INCARENCIA">
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>Sistema de Amortización</label>
+                    <div class="radio-options">
+                        <label><input type="radio" checked value="FRANCES" name="METODO"/>Método Francés</label>
+                        <label><input type="radio" value="ALEMAN" name="METODO" />Método Alemán</label>
+                    </div>
+                </div>
+
+                <div style="display: none;">
+                    <label>Opciones de Vista</label>
+                    <div class="radio-options">
+                        <label><input type="radio" checked value="V1" name="VISTA" />Detalle</label>
+                        <label><input type="radio" value="V2" name="VISTA"/>Resumen</label>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <input onclick="calcula(document.form1)" type="button" value="CALCULAR" name="B1" class="btn btn-primary"/>
+                    <input type="reset" value="ANULAR" name="B2" class="btn btn-secondary">
+                </div>
+
+            </div>
+        </form>
+
+        <div id="results" class="result-container">
+        </div>
     </div>
-  </body>
+
+    <script src="funtion.js"></script>
+</body>
 </html>
